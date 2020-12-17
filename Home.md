@@ -40,7 +40,33 @@ key    = "api-gateway/terraform.tfstate"
 region = "us-east-2"
 ```
 
-After the backend_s3.hcl file has been updated with the S3 bucket details, edit the main.tf file to use 's3' as the remote backend. Please open the main.tf file for instructions on how to do this
+After the backend_s3.hcl file has been updated with the S3 bucket details, edit the main.tf file to use 's3' as the remote backend. Please see sample code below:
+
+```hcl
+terraform {
+  backend "s3" {}
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 2.70"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.aws_region
+}
+
+# Sample module that provisions an AWS API Gateway. Replace with the module that configures the specific AWS resource you wish to provision 
+module "http_api_gateway" {
+  source                       = "./modules/http-api-gateway"
+  http_api_gateway_name        = var.http_api_gateway_name
+  http_api_gateway_description = var.http_api_gateway_description
+  count=0
+}
+
+```
 
 ---
 
