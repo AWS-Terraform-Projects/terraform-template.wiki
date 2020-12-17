@@ -70,6 +70,12 @@ This completes the `Terraform-S3` configuration. The GitHub Actions CI/CD Pipeli
 
 ## Configure Terraform Cloud as an remote back-end for Terraform
 
+As an alternative to S3, Terraform offers a free Cloud account for storing its remote state. While S3 acts simply as a remote data store, Terraform offers much more functionality than a simple data store. Some of features Terraform cloud offers are:
+1. Locking of the files so that just one process can update the files
+2. Team access. Each workspace can be assigned to a team
+3. Enhanced security
+
+The above are just a few of the features that Terraform Cloud offers over a generic S3 data store
 ### Create a free Terraform Cloud account
 ### Create a Terraform organization and workspace 
 ### Add AWS credentials as Environment variables in the Terraform organization
