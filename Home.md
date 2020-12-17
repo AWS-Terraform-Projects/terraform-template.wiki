@@ -27,13 +27,13 @@ At the end of this step, we should have two values needed for the next step:
 2. The folder or **key** for storing `Terraform` files within the S3 bucket
 ---
  
-#### Edit backend-s3.hcl
-The `backend-s3.hcl` file is used by `Terraform` to store its remote state in a S3 bucket. The file has 3 properties that need to be set:
+#### Edit backend_s3.hcl
+The `backend_s3.hcl` file is used by `Terraform` to store its remote state in a S3 bucket. The file has 3 properties that need to be set:
 1. bucket - the name of the S3 bucket used for storing `Terraform` state files
 2. key - The folder in the S3 bucket where this project's files needs to be stored
 3. region - The AWS region where the S3 bucket was created.
 
-Edit the `backend-s3.hcl` file with details specific to your S3 bucket. A sample `backend-s3.hcl` is shown below:
+Edit the `backend_s3.hcl` file with details specific to your S3 bucket. A sample `backend_s3.hcl` is shown below:
 ```hcl
 bucket = "terraform-deployments"
 key    = "api-gateway/terraform.tfstate"
@@ -70,7 +70,7 @@ module "http_api_gateway" {
 
 ---
 
-#### Edit terraform.yml to use the backend-s3.hcl as the remote backend
+#### Edit terraform.yml to use the backend_s3.hcl as the remote backend
 The `terraform.yml` file is the GitHub Actions workflow that contains instruction for the CI/CD pipeline. This file is used by the CI/CD workflow to execute `Terraform` workflow and provision AWS resources.
 
 The `terraform.yml` file is located under the `.github/workflows` folder. Edit the job that initializes `Terraform` as shown below:
@@ -78,9 +78,9 @@ The `terraform.yml` file is located under the `.github/workflows` folder. Edit t
     # Initialize a new or existing Terraform working directory by creating initial files, 
     # loading any remote state, downloading modules, etc.
     - name: Terraform Init
-      run: terraform init -backend-config=backend-s3.hcl
+      run: terraform init -backend-config=backend_s3.hcl
 ```
-The `terraform init -backend-config=backend-s3.hcl` command instructs `Terraform` to use the `backend.hcl` to initialize the S3 bucket with its remote state
+The `terraform init -backend-config=backend_s3.hcl` command instructs `Terraform` to use the `backend_s3.hcl` to initialize the S3 bucket with its remote state
 
 ---
 
