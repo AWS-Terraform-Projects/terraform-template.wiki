@@ -105,7 +105,7 @@ We now need to generate a Terraform Team token. This token will allow GitHub Act
 
 To generate a Terraform Team token , please see [Team API Tokens](https://www.terraform.io/docs/cloud/users-teams-organizations/api-tokens.html#team-api-tokens)
 
-We are now done with configuring Terraform Cloud. The steps will configure GitHub Actions workflow to use the remote Terraform cloud account 
+We are now done with configuring Terraform Cloud. We will now configure GitHub Actions workflow to use the remote Terraform cloud account 
 
 ---
 
