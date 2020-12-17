@@ -39,6 +39,9 @@ bucket = "terraform-deployments"
 key    = "api-gateway/terraform.tfstate"
 region = "us-east-2"
 ```
+
+After the backend_s3.hcl file has been updated with the S3 bucket details, edit the main.tf file to use 's3' as the remote backend. Please open the main.tf file for instructions on how to do this
+
 ---
 
 ### Edit terraform.yml to use the backend-s3.hcl as the remote backend
@@ -135,7 +138,7 @@ The `terraform.yml` file is located under the `.github/workflows` folder. Edit t
     - name: Terraform Init
       run: terraform init -backend-config=backend.hcl
 ```
-The `terraform init -backend-config=backend.hcl` command instructs `Terraform` to use the `backend.hcl` to initialize the S3 bucket with its remote state
+The `terraform init -backend-config=backend.hcl` command instructs `Terraform` to use the `backend.hcl` to initialize the Terraform Cloud with its remote state
 
 
 This completes the `Terraform Cloud` configuration. The GitHub Actions CI/CD Pipeline should now be all configured to use Terraform Cloud.
