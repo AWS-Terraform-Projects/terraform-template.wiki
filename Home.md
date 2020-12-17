@@ -171,3 +171,38 @@ This completes the `Terraform Cloud` configuration. The GitHub Actions CI/CD Pip
 
 ---
 
+## Terraform workflow
+
+#### If using Terraform Cloud, run the below command to login
+
+ ```bash
+ terraform login
+ ```
+
+#### Run the standard Terraform workflow commands
+
+ To validate your terraform project, run the below command
+
+ ```bash
+ terraform validate
+ ```
+
+ To review the final plan and terraform changes before applying them, run the below command
+
+ ```bash
+ terraform plan
+ ```
+
+ To apply the changes and provision the AWS API Gateway, run the below command
+
+ ```bash
+ terraform apply
+ ```
+
+ To clean-up and delete the provisioned AWS resources, run the below command
+
+ ```bash
+ terraform destroy
+ ```
+ ---
+
