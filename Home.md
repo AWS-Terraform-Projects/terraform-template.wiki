@@ -88,15 +88,23 @@ Start by creating your free Terraform Cloud account. Details on how to create an
 
 After signing up for your Terraform Cloud account, create an organization and a workspace for that organization. For details on setting this up, please see [Create a workspace](https://learn.hashicorp.com/tutorials/terraform/cloud-workspace-create?in=terraform/cloud-get-started)
 
---
+---
 
 ### Add AWS credentials as Environment variables in the Terraform organization
 
 Since we'll be provisioning AWS resources using Terraform, we have to configure Terraform cloud to use AWS keys. To see how to do this, please reference [Configure a Workspace and Create Infrastructure](https://learn.hashicorp.com/tutorials/terraform/cloud-workspace-configure?in=terraform/cloud-get-started)
 
---
+---
 
 ### Generate a Terraform Team API token
+
+We now need to generate a Terraform Team token. This token will allow GitHub Actions to securely access your Terraform Cloud account and execute the Terraform workflow as well as store remote state files. 
+
+To generate a Terraform Team token , please see [Team API Tokens](https://www.terraform.io/docs/cloud/users-teams-organizations/api-tokens.html#team-api-tokens)
+
+We are now done with configuring Terraform Cloud. The steps will configure GitHub Actions workflow to use the remote Terraform cloud account 
+---
+
 ### Add the Terraform Team API token as a GitHub Secret
 ### Edit backend.hcl with the Terraform organization and workspace details
 ### Edit terraform.yml to use the backend.hcl as the remote backend
