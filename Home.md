@@ -103,8 +103,25 @@ We now need to generate a Terraform Team token. This token will allow GitHub Act
 To generate a Terraform Team token , please see [Team API Tokens](https://www.terraform.io/docs/cloud/users-teams-organizations/api-tokens.html#team-api-tokens)
 
 We are now done with configuring Terraform Cloud. The steps will configure GitHub Actions workflow to use the remote Terraform cloud account 
+
 ---
 
 ### Add the Terraform Team API token as a GitHub Secret
+
+Using the Terraform Team token created above, add a new GitHub Secret named `TF_API_TOKEN`
+
+> _For Instructions on how to create GitHub Secrets see [Encrypted secrets](https://docs.github.com/en/free-pro-team@latest/actions/reference/encrypted-secrets)_
+
+---
+
 ### Edit backend.hcl with the Terraform organization and workspace details
+
+Edit the backend.hcl file with your Terraform Cloud account's organization and workspace name. A sample backend.hcl file is shown below:
+```hcl
+workspaces { name = "my-team-workspace" }
+organization = "my-terraform-cloud-org"
+```
+
+---
+
 ### Edit terraform.yml to use the backend.hcl as the remote backend
