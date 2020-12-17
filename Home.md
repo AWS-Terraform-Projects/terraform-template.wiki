@@ -13,3 +13,18 @@ Start by creating a new GitHub repository by using this template repository. Cli
 `Terraform` is a stateful build tool that needs to create and access its state across multiple deployments. These state files are used by `Terraform` to manage the resources it has created. While testing on local workstations, this files are created in the developer's workstation. But while running in a CI/CD pipeline on remote servers, these state files have to be persisted in a safe and consistent data store. This template repository supports the following two remote data stores:
 1. An AWS S3 bucket
 2. A (free) Terraform Cloud workspace
+
+# Configure S3 as an remote back-end for `Terraform`
+*  ### Create a S3 bucket in AWS
+*  ### Edit backend-s3.hcl
+*  ### Edit terraform.yml to use the backend-s3.hcl as the remote backend
+*  ### Create GitHub Secrets for AWS credentials
+
+
+# Configure `Terraform Cloud` as an remote back-end for `Terraform`
+*  ### Create an free `Terraform Cloud` account
+*  ### Create an `Terraform` organization and workspace 
+*  ### Generate an `Terraform` Team API token
+*  ### Add the `Terraform` Team API token as a GitHub Secret
+*  ### Edit backend.hcl with the `Terraform` organization and workspace details
+*  ### Edit terraform.yml to use the backend.hcl as the remote backend
