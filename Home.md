@@ -5,7 +5,7 @@ This wiki page provides instructions on how to initialize a new Terraform reposi
 2. A Terraform project structure that follows the best practices as recommended by Hashicorp
 
 # Create a new repository
-Start by creating a new GitHub repository by using this template repository. Click on the `Use this template` button as shown below
+Start by creating a new GitHub repository by using this template repository. Click on the **Use this template** button as shown below
   
 <kbd>![](https://github.com/AWS-Terraform-Projects/terraform-template/blob/master/documentation/use-terraform-template.png)</kbd>
 
