@@ -15,7 +15,8 @@ Start by creating a new GitHub repository by using this template repository. Cli
 2. A (free) Terraform Cloud workspace
 
 ## Configure S3 as an remote back-end for Terraform
-*  ### Create a S3 bucket in AWS
+
+### Create a S3 bucket in AWS
 Create a new S3 bucket in AWS for storing the state files 'Terraform' creates. The S3 bucket should be private so that only the AWS account with the correct credentials can access the files stored in this bucket.
 Once the bucket has been created, create a folder in the bucket. This folder will be used as the **key** by `Terraform` for storing its files. 
 
@@ -24,8 +25,9 @@ Each `Terraform` project should store its files in a separate folder or **key** 
 At the end of this step, we should have two values needed for the next step:
 1. The S3 bucket name
 2. The folder or **key** for storing `Terraform` files within the S3 bucket
+---
  
-*  ### Edit backend-s3.hcl
+### Edit backend-s3.hcl
 The `backend-s3.hcl` file is used by `Terraform` to store its remote state in a S3 bucket. The file has 3 properties that need to be set:
 1. bucket - the name of the S3 bucket used for storing `Terraform` state files
 2. key - The folder in the S3 bucket where this project's files needs to be stored
@@ -37,8 +39,9 @@ bucket = "terraform-deployments"
 key    = "api-gateway/terraform.tfstate"
 region = "us-east-2"
 ```
+---
 
-*  ### Edit terraform.yml to use the backend-s3.hcl as the remote backend
+### Edit terraform.yml to use the backend-s3.hcl as the remote backend
 The `terraform.yml` file is the GitHub Actions workflow that contains instruction for the CI/CD pipeline. This file is used by the CI/CD workflow to execute `Terraform` workflow and provision AWS resources.
 
 The `terraform.yml` file is located under the `.github/workflows` folder. Edit the job that initializes `Terraform` as shown below:
@@ -50,7 +53,9 @@ The `terraform.yml` file is located under the `.github/workflows` folder. Edit t
 ```
 The `terraform init -backend-config=backend-s3.hcl` command instructs `Terraform` to use the `backend-s3-hcl` to initialize the S3 bucket with its remote state
 
-*  ### Create GitHub Secrets for AWS credentials
+---
+
+### Create GitHub Secrets for AWS credentials
 Since we are using a private S3 bucket to store `Terraform's` remote state, we need to provide the AWS credentials to `Terraform's` CLI. We do this in a secure manner by creating GitHub Secrets.
 
 Create the below 2 GitHub Secrets:
@@ -61,10 +66,14 @@ Create the below 2 GitHub Secrets:
 
 This completes the `Terraform-S3` configuration. The GitHub Actions CI/CD Pipeline should now be all configured to use S3.
 
+---
+
 ## Configure Terraform Cloud as an remote back-end for Terraform
-*  ### Create a free Terraform Cloud account
-*  ### Create a Terraform organization and workspace 
-*  ### Generate a Terraform Team API token
-*  ### Add the Terraform Team API token as a GitHub Secret
-*  ### Edit backend.hcl with the Terraform organization and workspace details
-*  ### Edit terraform.yml to use the backend.hcl as the remote backend
+
+### Create a free Terraform Cloud account
+### Create a Terraform organization and workspace 
+### Add AWS credentials as Environment variables in the Terraform organization
+### Generate a Terraform Team API token
+### Add the Terraform Team API token as a GitHub Secret
+### Edit backend.hcl with the Terraform organization and workspace details
+### Edit terraform.yml to use the backend.hcl as the remote backend
