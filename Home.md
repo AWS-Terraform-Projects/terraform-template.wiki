@@ -74,11 +74,28 @@ As an alternative to S3, Terraform offers a free Cloud account for storing its r
 1. Locking of the files so that just one process can update the files
 2. Team access. Each workspace can be assigned to a team
 3. Enhanced security
+4. Cost estimate. Terraform Cloud offers an estimate of the cost for provisioning the cloud resources found in the configuration. This is a paid feature
 
 The above are just a few of the features that Terraform Cloud offers over a generic S3 data store
+
 ### Create a free Terraform Cloud account
+
+Start by creating your free Terraform Cloud account. Details on how to create and configure your Terraform Cloud account is available at [Sign up for Terraform Cloud](https://learn.hashicorp.com/tutorials/terraform/cloud-sign-up?in=terraform/cloud-get-started)
+
+---
+
 ### Create a Terraform organization and workspace 
+
+After signing up for your Terraform Cloud account, create an organization and a workspace for that organization. For details on setting this up, please see [Create a workspace](https://learn.hashicorp.com/tutorials/terraform/cloud-workspace-create?in=terraform/cloud-get-started)
+
+--
+
 ### Add AWS credentials as Environment variables in the Terraform organization
+
+Since we'll be provisioning AWS resources using Terraform, we have to configure Terraform cloud to use AWS keys. To see how to do this, please reference [Configure a Workspace and Create Infrastructure](https://learn.hashicorp.com/tutorials/terraform/cloud-workspace-configure?in=terraform/cloud-get-started)
+
+--
+
 ### Generate a Terraform Team API token
 ### Add the Terraform Team API token as a GitHub Secret
 ### Edit backend.hcl with the Terraform organization and workspace details
