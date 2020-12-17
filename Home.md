@@ -51,7 +51,7 @@ The `terraform.yml` file is located under the `.github/workflows` folder. Edit t
     - name: Terraform Init
       run: terraform init -backend-config=backend-s3.hcl
 ```
-The `terraform init -backend-config=backend-s3.hcl` command instructs `Terraform` to use the `backend-s3-hcl` to initialize the S3 bucket with its remote state
+The `terraform init -backend-config=backend-s3.hcl` command instructs `Terraform` to use the `backend.hcl` to initialize the S3 bucket with its remote state
 
 ---
 
@@ -125,3 +125,20 @@ organization = "my-terraform-cloud-org"
 ---
 
 ### Edit terraform.yml to use the backend.hcl as the remote backend
+
+The `terraform.yml` file is the GitHub Actions workflow that contains instruction for the CI/CD pipeline. This file is used by the CI/CD workflow to execute `Terraform` workflow and provision AWS resources.
+
+The `terraform.yml` file is located under the `.github/workflows` folder. Edit the job that initializes `Terraform` as shown below:
+```hcl
+    # Initialize a new or existing Terraform working directory by creating initial files, 
+    # loading any remote state, downloading modules, etc.
+    - name: Terraform Init
+      run: terraform init -backend-config=backend.hcl
+```
+The `terraform init -backend-config=backend.hcl` command instructs `Terraform` to use the `backend.hcl` to initialize the S3 bucket with its remote state
+
+
+This completes the `Terraform Cloud` configuration. The GitHub Actions CI/CD Pipeline should now be all configured to use Terraform Cloud.
+
+---
+
