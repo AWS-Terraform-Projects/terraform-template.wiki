@@ -95,6 +95,11 @@ Create the below 2 GitHub Secrets:
 
 This completes the `Terraform-S3` configuration. The GitHub Actions CI/CD Pipeline should now be all configured to use S3.
 
+You should be able to see the GitHub Workflow execute under the **Actions** tab as shown below:
+
+  <kbd>![](https://github.com/AWS-Terraform-Projects/terraform-template/blob/master/documentation/GitHub-Workflow-S3.png)</kbd>
+
+
 ---
 
 ## Configure Terraform Cloud as an remote back-end for Terraform
